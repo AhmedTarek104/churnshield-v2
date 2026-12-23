@@ -23,7 +23,7 @@ An end-to-end ML system that:
 
 ## Live URLs
 
-- **Dashboard**: https://churnshield-v2.onrender.com/
+- **Dashboard**: https://churnshield-v2.onrender.com/ (the free host sleeps, so the first visit can take about a minute)
 - **API Docs**: coming soon (FastAPI /docs)
 
 ## Key Results
