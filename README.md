@@ -8,16 +8,18 @@
 
 ## Business Problem
 
-Banks lose 20–25% of customers annually to churn, each representing thousands of euros in lifetime value. Traditional reactive approaches catch churners after they've already left. ChurnShield v2 predicts churn 30 days in advance and tells relationship managers exactly who to call and why.
+A retention team can only call a limited number of customers. ChurnShield v2 ranks customers by churn risk so those calls go to the people most likely to leave, and explains why each one was flagged.
+
+> **About the data:** this is a portfolio project built on **10,000 synthetic bank customers** created by `src/ingest.py`. Customer lifetime value (CLV) is also a formula, not observed revenue. The results show how the system works, not what a real bank would earn.
 
 ## Solution
 
-A production-grade ML system that:
-- Predicts individual churn probability with calibrated confidence
+An end-to-end ML system that:
+- Predicts each customer's churn probability
 - Identifies the top 3 risk factors per customer using SHAP explainability
 - Recommends specific retention actions (not just "call them")
-- Quantifies exact revenue at risk per customer (CLV × probability × 30% retention rate)
-- Optimizes outreach threshold for maximum net business value, not just accuracy
+- Estimates value at risk per customer (CLV × probability × an assumed 30% retention rate)
+- Compares model targeting with random calling and with calling everyone
 
 ## Live URLs
 
@@ -30,24 +32,42 @@ A production-grade ML system that:
 |--------|-------|
 | Best Model | CatBoost |
 | Test AUC | 0.838 |
-| Test F1 | 0.585 |
-| Catch Rate | 77.8% |
-| Business-Optimal Threshold | 0.20 |
-| F1-Optimal Threshold | 0.44 |
-| Net Business Value | €457,613 |
-| Avg Customer CLV | €4,011 |
-| Customers Analyzed | 10,000 |
+| Test F1 (threshold 0.44) | 0.593 |
+| Recall / precision (threshold 0.44) | 77.8% / 47.9% |
+| Customers | 10,000 synthetic, 2,000 held out for testing |
+
+### Is the model worth using?
+
+**Yes, when calls are limited.** The test set has 432 churners among 2,000 customers.
+
+| Calls available | Churners reached with the model | Expected with random calls | Improvement |
+|---|---|---|---|
+| 200 | 142 | 43 | 3.3x |
+| **400** | **251 (58% of all churners)** | **86** | **2.9x** |
+| 1,000 | 376 | 216 | 1.7x |
+
+**No, when calls are cheap and unlimited.** At the assumed €10 per contact, calling everyone nets about €500K on the test set, more than the €458K from the model at its 0.20 threshold. The model starts to pay off clearly at about €100 per contact (€357K at best, against €320K).
+
+Run `python src/targeting.py` to reproduce these tables.
+
+### Limitations
+
+- The data is synthetic, so real-world performance is unknown.
+- The 30% retention rate, contact cost and CLV formula are assumptions.
+- The 0.20 threshold was picked on the test set from a range that starts at 0.20, so its net value is not an unbiased estimate.
+- The per-cost model figures also use the best threshold on the test set, so they are a best case.
 
 ## Architecture
 
 ```
-data/raw/           → Raw bank customer data (10,000 customers)
-src/ingest.py       → Data ingestion (Kaggle or synthetic)
+data/raw/           → Customer data (10,000 synthetic customers in this version)
+src/ingest.py       → Downloads the Kaggle dataset, or generates synthetic data if that fails
 src/features.py     → 10+ engineered features + CLV estimation
 src/preprocess.py   → Stratified 70/10/20 train/val/test split
 src/train.py        → 5 models, MLflow tracking, best model selection
 src/evaluate.py     → Full evaluation + business threshold optimization
 src/explain.py      → SHAP global + local explainability
+src/targeting.py    → Model targeting vs. random calls and calling everyone
 api/main.py         → FastAPI: /predict, /predict/batch, /health, /metrics
 dashboard/app.py    → 5-tab Dash dashboard (dark theme)
 ```
@@ -65,6 +85,7 @@ python src/preprocess.py
 python src/train.py
 python src/evaluate.py
 python src/explain.py
+python src/targeting.py
 
 # 3. Start the dashboard
 python dashboard/app.py

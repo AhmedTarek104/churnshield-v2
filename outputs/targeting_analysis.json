@@ -1,0 +1,95 @@
+{
+  "customers": 2000,
+  "churners": 432,
+  "retention_rate_assumed": 0.3,
+  "headline": {
+    "calls": 400,
+    "churners_reached": 251,
+    "share_of_churners": 0.581,
+    "random_churners_reached": 86.4,
+    "lift_vs_random": 2.91,
+    "net_value": 298012.83
+  },
+  "capacity": [
+    {
+      "calls": 100,
+      "churners_reached": 79,
+      "share_of_churners": 0.1829,
+      "random_churners_reached": 21.6,
+      "lift_vs_random": 3.66,
+      "net_value": 94055.83
+    },
+    {
+      "calls": 200,
+      "churners_reached": 142,
+      "share_of_churners": 0.3287,
+      "random_churners_reached": 43.2,
+      "lift_vs_random": 3.29,
+      "net_value": 168859.85
+    },
+    {
+      "calls": 300,
+      "churners_reached": 206,
+      "share_of_churners": 0.4769,
+      "random_churners_reached": 64.8,
+      "lift_vs_random": 3.18,
+      "net_value": 244867.1
+    },
+    {
+      "calls": 400,
+      "churners_reached": 251,
+      "share_of_churners": 0.581,
+      "random_churners_reached": 86.4,
+      "lift_vs_random": 2.91,
+      "net_value": 298012.83
+    },
+    {
+      "calls": 500,
+      "churners_reached": 278,
+      "share_of_churners": 0.6435,
+      "random_churners_reached": 108.0,
+      "lift_vs_random": 2.57,
+      "net_value": 329500.27
+    },
+    {
+      "calls": 1000,
+      "churners_reached": 376,
+      "share_of_churners": 0.8704,
+      "random_churners_reached": 216.0,
+      "lift_vs_random": 1.74,
+      "net_value": 442417.62
+    }
+  ],
+  "contact_cost": [
+    {
+      "cost_per_contact": 10,
+      "everyone_net": 499798.97,
+      "model_best_case_net": 499828.97
+    },
+    {
+      "cost_per_contact": 25,
+      "everyone_net": 469798.97,
+      "model_best_case_net": 470042.5
+    },
+    {
+      "cost_per_contact": 50,
+      "everyone_net": 419798.97,
+      "model_best_case_net": 425737.44
+    },
+    {
+      "cost_per_contact": 100,
+      "everyone_net": 319798.97,
+      "model_best_case_net": 357050.01
+    },
+    {
+      "cost_per_contact": 150,
+      "everyone_net": 219798.97,
+      "model_best_case_net": 303520.47
+    },
+    {
+      "cost_per_contact": 200,
+      "everyone_net": 119798.97,
+      "model_best_case_net": 266114.0
+    }
+  ]
+}

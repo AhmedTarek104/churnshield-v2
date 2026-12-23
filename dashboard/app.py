@@ -58,6 +58,12 @@ def load_all():
         data["metrics"] = {}
 
     try:
+        with open(OUTPUTS_DIR / "targeting_analysis.json", encoding="utf-8") as f:
+            data["targeting"] = json.load(f)
+    except Exception:
+        data["targeting"] = {}
+
+    try:
         with open(os.path.join(MODELS_DIR, "thresholds.json")) as f:
             data["thresholds"] = json.load(f)
     except Exception:
@@ -101,6 +107,7 @@ def load_all():
 D = load_all()
 test_df    = D["test_df"]
 metrics    = D["metrics"]
+targeting  = D["targeting"]
 thresholds = D["thresholds"]
 comparison = D["comparison"]
 fi_df      = D["fi"]
@@ -165,7 +172,9 @@ def build_tab1():
     auc = metrics.get("test_auc", 0)
     catch = metrics.get("catch_rate", 0)
     avg_clv = test_df["clv_estimated"].mean() if "clv_estimated" in test_df.columns else 0
-    net_val = metrics.get("net_value_at_optimal_threshold", 0)
+    headline = targeting.get("headline", {})
+    reached = f"{headline['churners_reached']} of {targeting['churners']}" if headline else "N/A"
+    reached_note = f"{headline['calls']} calls, {headline['lift_vs_random']:.1f}x random" if headline else ""
 
     # Churn risk distribution
     prob_col = test_df["churn_probability"] if "churn_probability" in test_df.columns else pd.Series([])
@@ -229,7 +238,7 @@ def build_tab1():
             dbc.Col(kpi_card("Model AUC", f"{auc:.4f}", color=GREEN), width=2),
             dbc.Col(kpi_card("Catch Rate", f"{catch:.1%}", color=AMBER), width=2),
             dbc.Col(kpi_card("Avg CLV", f"€{avg_clv:,.0f}", color=TEXT), width=2),
-            dbc.Col(kpi_card("Business Value", f"€{net_val:,.0f}", color=GREEN), width=2),
+            dbc.Col(kpi_card("Churners Reached", reached, color=GREEN, subtitle=reached_note), width=2),
         ], className="mb-4"),
         dbc.Row([
             dbc.Col(dcc.Graph(figure=fig_dist), width=6),
@@ -565,7 +574,7 @@ def build_tab5():
         ("average_precision", "Avg Precision"), ("catch_rate", "Catch Rate"),
         ("false_alarm_rate", "False Alarm Rate"), ("f1_optimal_threshold", "F1 Threshold"),
         ("business_optimal_threshold", "Business Threshold"),
-        ("net_value_at_optimal_threshold", "Net Value (€)"),
+        ("net_value_at_optimal_threshold", "Simulated Net Value at Business Threshold"),
     ]
     for key, label in display_keys:
         val = metrics.get(key, "N/A")
