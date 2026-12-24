@@ -21,10 +21,23 @@ An end-to-end ML system that:
 - Estimates value at risk per customer (CLV × probability × an assumed 30% retention rate)
 - Compares model targeting with random calling and with calling everyone
 
-## Live URLs
+## Screenshots
 
-- **Dashboard**: https://churnshield-v2.onrender.com/ (the free host sleeps, so the first visit can take about a minute)
-- **API Docs**: coming soon (FastAPI /docs)
+Taken from the dashboard running on my computer. All customers are synthetic.
+
+**Overview**
+
+![Overview tab with risk distribution and value at risk by segment](docs/dashboard-overview.png)
+
+**Who to call first**
+
+![Retention priority tab with customers ranked by value at risk](docs/dashboard-priority.png)
+
+**Model performance**
+
+![Model performance tab](docs/dashboard-model.png)
+
+To try it yourself, see [How to Run Locally](#how-to-run-locally).
 
 ## Key Results
 

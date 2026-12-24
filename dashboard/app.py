@@ -662,6 +662,10 @@ app.layout = html.Div([
     ], style={"display": "flex", "alignItems": "center", "padding": "12px 24px",
               "backgroundColor": "#111", "borderBottom": f"2px solid {RED}"}),
 
+    html.Div("Synthetic data: these 10,000 customers are computer generated, not real bank customers. Money figures are simulated.",
+             style={"backgroundColor": AMBER, "color": "#111", "padding": "8px 24px",
+                    "fontSize": "14px", "fontWeight": "bold"}),
+
     dcc.Tabs(id="tabs", value="tab1", children=[
         dcc.Tab(label="Executive Command", value="tab1",
                 style={"backgroundColor": CARD_BG, "color": SUBTEXT},
@@ -893,7 +897,7 @@ def analyze_customer(sel_idx, n_clicks, cs, age, geo, gen, bal, sal, ten, prod, 
     )
     gauge_content = html.Div([
         dcc.Graph(figure=gauge_fig, config={"displayModeBar": False}),
-        html.P(f"This customer has a {prob:.1%} probability of leaving within 30 days.",
+        html.P(f"This customer has a {prob:.1%} probability of leaving.",
                style={"color": SUBTEXT, "fontSize": "12px", "textAlign": "center"}),
     ])
 
